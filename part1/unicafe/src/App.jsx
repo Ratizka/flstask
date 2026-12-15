@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const Statistics = ( {good, bad, neutral} ) => {
+const Statistics = ({ good, bad, neutral }) => {
   const all = good + bad + neutral
   const mean = (good - bad) / all
   const positive = good / all * 100
@@ -12,30 +12,41 @@ const Statistics = ( {good, bad, neutral} ) => {
   }
 
   return (
-      <>
-        <h1>statistics</h1>
-        <StatisticLine text="good" stat={good}></StatisticLine>
-        <StatisticLine text="neutral" stat={neutral}></StatisticLine>
-        <StatisticLine text="bad" stat={bad}></StatisticLine>
-        <StatisticLine text="all" stat={all} ></StatisticLine>
-        <StatisticLine text="mean" stat={mean}></StatisticLine>
-        <StatisticLine text="positive" stat={positive + " %"} ></StatisticLine>
-      </>
+    <>
+      <h1>statistics</h1>
+      <table>
+        <tbody>
+          <StatisticLine text="good" stat={good}></StatisticLine>
+          <StatisticLine text="neutral" stat={neutral}></StatisticLine>
+          <StatisticLine text="bad" stat={bad}></StatisticLine>
+          <StatisticLine text="all" stat={all} ></StatisticLine>
+          <StatisticLine text="mean" stat={mean}></StatisticLine>
+          <StatisticLine text="positive" stat={positive + " %"} ></StatisticLine>
+        </tbody>
+      </table>
+    </>
   )
 
 }
 
-const StatisticLine = ( {text, stat} ) => {
-    return (
-      <p>{text} {stat}</p>
-    )
+const StatisticLine = ({ text, stat }) => {
+  return (
+    <tr>
+      <td>
+        {text}
+      </td>
+      <td>
+        {stat}
+      </td>
+    </tr>
+  )
 }
 
-const Button = ( {onClick, text} ) => {
-  
-return (
+const Button = ({ onClick, text }) => {
+
+  return (
     <>
-    <button onClick={onClick}> {text} </button>
+      <button onClick={onClick}> {text} </button>
     </>
   )
 }
@@ -69,7 +80,7 @@ const App = () => {
       <Button text="bad" onClick={increaseBad}></Button>
 
       <Statistics good={good} neutral={neutral} bad={bad}></Statistics>
-      </div>
+    </div>
   )
 }
 
