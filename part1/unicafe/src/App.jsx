@@ -43,7 +43,6 @@ const StatisticLine = ({ text, stat }) => {
 }
 
 const Button = ({ onClick, text }) => {
-
   return (
     <>
       <button onClick={onClick}> {text} </button>
