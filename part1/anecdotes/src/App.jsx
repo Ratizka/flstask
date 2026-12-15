@@ -47,7 +47,7 @@ const MostVotes = ({ anecdotes, votes }) => {
   return (
     <>
       <p>{anecdotes[highestVote]}</p>
-      <p>Anecdotes has {votes[highestVote]} votes </p>
+      <p>Anecdotes has {votes[highestVote]} votes</p>
     </>
   )
 
