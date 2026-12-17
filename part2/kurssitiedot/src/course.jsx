@@ -37,7 +37,9 @@ const Part = ({ props }) => {
 
 const Total = ({ exercises }) => {
     return (
-        <p>Total exercises {exercises.reduce((accumulator, currentValue) => accumulator + currentValue.exercises, 0)} </p>
+        <p>
+            Total exercises {exercises.reduce((accumulator, currentValue) => accumulator + currentValue.exercises, 0)} 
+        </p>
     )
 
 }
