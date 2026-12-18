@@ -1,11 +1,6 @@
 {
   "persons": [
     {
-      "name": "Arto Hellas",
-      "phonenumber": "6465",
-      "id": "1"
-    },
-    {
       "name": "Ada Lovelace",
       "phonenumber": "39-44-5323523",
       "id": "2"
@@ -19,12 +14,6 @@
       "name": "Mary Poppendieck",
       "phonenumber": "39-23-6423122",
       "id": "4"
-    },
-    {
-      "name": "joonas",
-      "phonenumber": "0400282749",
-      "id": "P8-yfF7zgaM"
     }
-  ],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }

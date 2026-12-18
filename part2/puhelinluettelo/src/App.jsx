@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import Persons from './Phonebook'
-import service from './components/server'
+import Service from './components/server'
+import Notification from './components/notification'
 
 const App = () => {
     const [persons, setPersons] = useState(
@@ -10,9 +11,10 @@ const App = () => {
     const [newName, setNewName] = useState('')
     const [newPhoneNumber, setPhoneNumber] = useState('')
     const [newFilter, setFilter] = useState('')
+    const [errorMessage, setErrorMessage] = useState(null)
 
     useEffect(() => {
-        service.getAll().then(persons => {
+        Service.getAll().then(persons => {
             setPersons(persons)
         }
         )
@@ -41,26 +43,48 @@ const App = () => {
         }
 
         if (person) {
-            
+
             if (window.confirm(`Do you want to change ${nameObject.name} phonenumber?`)) {
 
                 nameObject.id = person.id
 
-                service.modifyPerson(nameObject).then(response => {
+                Service.modifyPerson(nameObject).then(response => {
                     setPersons(persons.map(person => person.id !== nameObject.id ? person : response))
                     setNewName('')
                     setPhoneNumber('')
-                    }
+                    setErrorMessage(`${response.name} phonenumber was changed`)
+
+                    setTimeout(() => {
+                        setErrorMessage(null)
+                    }, 5000)
+
+                }
+                ).catch(error => {
+                    setErrorMessage(`${nameObject.name} phonenumber is not found on the server. Error: ${error}`)
+
+                    setTimeout(() => {
+                        setErrorMessage(null)
+                    }, 10000)
+                    
+                }
+
                 )
             }
 
             return
         }
 
-        service.addPerson(nameObject).then(response => {
+        Service.addPerson(nameObject).then(response => {
             setPersons(persons.concat(response))
             setNewName('')
             setPhoneNumber('')
+
+            setErrorMessage(`${response.name} was added`)
+            
+            setTimeout(() => {
+                setErrorMessage(null)
+            }, 5000)
+
         })
 
     }
@@ -74,14 +98,20 @@ const App = () => {
     const deletePerson = (event) => {
         const id = event.target.value
         const person = persons.find(items => items.id === id)
-        
+
         if (!window.confirm(`Delete ${person.name}`)) {
             return
         }
 
-        service.removePerson(id).then(response => {
-            console.log(response)
+        Service.removePerson(id).then(response => {
             setPersons(persons.filter(items => items.id !== id))
+            
+            setErrorMessage(`${response.name} was deleted`)
+
+                    setTimeout(() => {
+                        setErrorMessage(null)
+                    }, 5000)
+
         }
         )
     }
@@ -89,6 +119,7 @@ const App = () => {
     return (
         <div>
             <h2>Phonebook</h2>
+            <Notification message={errorMessage}></Notification>
             <Filter newFilter={newFilter} handleFilter={handleFilter}></Filter>
             <h2>Add name</h2>
             <PersonsForm formOnSubmit={addName} newName={newName} nameOnChange={handleName} newPhoneNumber={newPhoneNumber} phoneOnChange={handlePhonenumber}></PersonsForm>
