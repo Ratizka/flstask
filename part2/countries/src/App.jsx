@@ -29,7 +29,7 @@ const App = () => {
         <div>
             <h1>Countries</h1>
             <CountriesForm find={filterCountries}></CountriesForm>
-            <Helper countriesList={countriesSearch}></Helper>
+            <Helper countriesList={countriesSearch} buttonOnAction={filterCountries}></Helper>
         </div>
     )
 }

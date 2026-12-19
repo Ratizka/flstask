@@ -1,4 +1,4 @@
-const Helper = ({ countriesList }) => {
+const Helper = ({ countriesList, buttonOnAction }) => {
     //console.log(countriesList)
     const len = countriesList.length
 
@@ -8,12 +8,12 @@ const Helper = ({ countriesList }) => {
         console.log()
         return (
             <div>
-                {countriesList.map(i => <Country key={i.name.country} country={i.name.common}></Country>)}
-                {countriesList.map(i => i.capital.map(j => <Capitals capital={j}></Capitals>))}
-                {countriesList.map(i => <Area area={i.area}></Area>)}
+                {countriesList.map((i, index) => <Country key={index} country={i.name.common}></Country>)}
+                {countriesList.map(i => i.capital.map((j, index) => <Capitals key={index} capital={j}></Capitals>))}
+                {countriesList.map((i, index) => <Area key={index} area={i.area}></Area>)}
                 <h2> Languages </h2>
                 <ul>
-                    {countriesList.map(i => Object.values(i.languages).map(j => <Languages languages={j}></Languages>))}
+                    {countriesList.map(i => Object.values(i.languages).map(j => <Languages key={j} languages={j}></Languages>))}
                 </ul>
                 <img src={countriesList[0].flags.png}></img>
             </div>
@@ -21,7 +21,7 @@ const Helper = ({ countriesList }) => {
     } else if (len <= 10) {
         return (
             <div>
-                {countriesList.map(i => <ListofCountries key={i.name.country} country={i.name.common}></ListofCountries>)}
+                {countriesList.map((i, index) => <ListofCountries key={index} country={i.name.common} buttonOnAction={buttonOnAction}></ListofCountries>)}
             </div>
         )
     } else {
@@ -32,9 +32,9 @@ const Helper = ({ countriesList }) => {
 
 }
 
-const ListofCountries = ({ country }) => {
+const ListofCountries = ({ country, buttonOnAction }) => {
     return (
-        <p>{country}</p>
+        <p>{country} <button value={country} onClick={buttonOnAction}> show </button> </p>
     )
 }
 
@@ -46,9 +46,9 @@ const Country = ({ country }) => {
 }
 
 const Capitals = ({ capital }) => {
-    console.log(capital)
+    //console.log(capital)
     return (
-        <p>Capital: {capital}</p>
+        <p>Capital: {capital} </p>
     )
 }
 
