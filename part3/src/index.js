@@ -13,17 +13,17 @@ let notes = [
     {
         "name": "Ada Lovelace",
         "phonenumber": "39-44-5323523",
-        "id": 1
+        "id": "1"
     },
     {
         "name": "Dan Abramov",
         "phonenumber": "12-43-234345",
-        "id": 2
+        "id": "2"
     },
     {
         "name": "Mary Poppendieck",
         "phonenumber": "39-23-6423122",
-        "id": 3
+        "id": "3"
     }
 ]
 
@@ -34,7 +34,7 @@ app.get("/api/persons", (request, response) => {
 
 app.get("/api/persons/:id", (request, response) => {
     const id = request.params.id
-    const note = notes.find(i => i.id === Number(id))
+    const note = notes.find(i => i.id === id)
 
     if (note){
         response.json(note)
@@ -51,7 +51,7 @@ app.get("/info", (request, response) => {
 
 app.post("/api/persons", (request, response) => {
     let content = request.body
-    content['id'] = Math.floor(Math.random() * 1000)
+    content['id'] = Math.floor(Math.random() * 1000).toString()
 
     if (!content['phonenumber']) {
         return response.status(400).send(`Phone not found`)
@@ -62,12 +62,12 @@ app.post("/api/persons", (request, response) => {
     } 
     
     notes.push(content)
-    response.status(201).json(notes)
+    response.status(201).json(content)
 })
 
 app.delete("/api/persons/:id", (request, response) => {
     const id = request.params.id
-    notes = notes.filter(i => i.id !== Number(id))
+    notes = notes.filter(i => i.id !== id)
 
     if (notes){
         response.json(notes)

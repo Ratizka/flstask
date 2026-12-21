@@ -103,10 +103,10 @@ const App = () => {
             return
         }
 
-        Service.removePerson(id).then(response => {
+        Service.removePerson(id).then(() => {
             setPersons(persons.filter(items => items.id !== id))
             
-            setErrorMessage(`${response.name} was deleted`)
+            setErrorMessage(`${person.name} was deleted`)
 
                     setTimeout(() => {
                         setErrorMessage(null)
