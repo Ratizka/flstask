@@ -1,8 +1,13 @@
 const express = require('express')
+const morgan = require('morgan')
 const app = express()
 const PORT = "3001"
 
 app.use(express.json())
+morgan.token('body', (request) => 
+    JSON.stringify(request.body)
+)
+app.use(morgan(':method :url :status :res[content-length] - :response-time ms :body'))
 
 let notes = [
     {
@@ -29,7 +34,7 @@ app.get("/api/persons", (request, response) => {
 
 app.get("/api/persons/:id", (request, response) => {
     const id = request.params.id
-    const note = notes.find(i => i.id === id)
+    const note = notes.find(i => i.id === Number(id))
 
     if (note){
         response.json(note)
@@ -62,7 +67,7 @@ app.post("/api/persons", (request, response) => {
 
 app.delete("/api/persons/:id", (request, response) => {
     const id = request.params.id
-    notes = notes.filter(i => i.id !== id)
+    notes = notes.filter(i => i.id !== Number(id))
 
     if (notes){
         response.json(notes)
