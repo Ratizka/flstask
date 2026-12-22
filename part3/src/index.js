@@ -3,6 +3,8 @@ const morgan = require('morgan')
 const app = express()
 const PORT = "3001"
 
+
+app.use(express.static("dist"))
 app.use(express.json())
 morgan.token('body', (request) => 
     JSON.stringify(request.body)
@@ -77,7 +79,7 @@ app.delete("/api/persons/:id", (request, response) => {
 })
 
 
-app.listen(PORT, () => {
+app.listen(process.env.PORT || PORT, () => {
     console.log(`Server running on port ${PORT}`)
     }
 )
