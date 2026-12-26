@@ -85,6 +85,11 @@ const App = () => {
                 setErrorMessage(null)
             }, 5000)
 
+        }).catch(error => {
+            setErrorMessage(`${error.response.data.error}`)
+                    setTimeout(() => {
+                        setErrorMessage(null)
+                    }, 5000)
         })
 
     }
@@ -107,13 +112,10 @@ const App = () => {
             setPersons(persons.filter(items => items.id !== id))
             
             setErrorMessage(`${person.name} was deleted`)
-
                     setTimeout(() => {
                         setErrorMessage(null)
                     }, 5000)
-
-        }
-        )
+        })
     }
 
     return (

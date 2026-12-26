@@ -15,8 +15,19 @@ mongoose.connect(url, { family: 4 }).then(
     })
 
 const PhoneSchema = new mongoose.Schema({
-    name: String,
-    phonenumber: String
+    name: {
+        type: String,
+        minlength: 3
+    },
+    phonenumber: {
+        type: String,
+        validate: {
+            validator: function(v){
+                return /^(\d{2,3})-(\d{5,})$/.test(v)
+            }
+        },
+        minlength: 8
+    }
 })
 
 
