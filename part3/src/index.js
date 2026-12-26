@@ -3,10 +3,10 @@ const PhoneNumbers = require('./mongo/phonebook')
 const express = require('express')
 const morgan = require('morgan')
 const app = express()
-const PORT = "3001"
+const PORT = '3001'
 
 
-app.use(express.static("dist"))
+app.use(express.static('dist'))
 app.use(express.json())
 
 morgan.token('body', (request) =>
@@ -17,30 +17,30 @@ app.use(morgan(':method :url :status :res[content-length] - :response-time ms :b
 
 let notes = [
     {
-        "name": "Ada Lovelace",
-        "phonenumber": "39-44-5323523",
-        "id": "1"
+        'name': 'Ada Lovelace',
+        'phonenumber': '39-44-5323523',
+        'id': '1'
     },
     {
-        "name": "Dan Abramov",
-        "phonenumber": "12-43-234345",
-        "id": "2"
+        'name': 'Dan Abramov',
+        'phonenumber': '12-43-234345',
+        'id': '2'
     },
     {
-        "name": "Mary Poppendieck",
-        "phonenumber": "39-23-6423122",
-        "id": "3"
+        'name': 'Mary Poppendieck',
+        'phonenumber': '39-23-6423122',
+        'id': '3'
     }
 ]
 
-app.get("/api/persons", (request, response) => {
+app.get('/api/persons', (request, response) => {
     PhoneNumbers.find({}).then(result => {
         response.json(result)
     })
 })
 
-app.get("/api/persons/:id", (request, response, next) => {
-    const id = request.params.id
+app.get('/api/persons/:id', (request, response, next) => {
+    //const id = request.params.id
     //const note = notes.find(i => i.id === id)
 
     PhoneNumbers.findById(request.params.id)
@@ -62,7 +62,7 @@ app.get("/api/persons/:id", (request, response, next) => {
     */
 })
 
-app.get("/info", (request, response) => {
+app.get('/info', (request, response, next) => {
     PhoneNumbers.find().then(result => {
         console.log(result.length)
         response.send(`
@@ -71,15 +71,15 @@ app.get("/info", (request, response) => {
     }).catch(error => next(error))
 })
 
-app.post("/api/persons", (request, response, next) => {
+app.post('/api/persons', (request, response, next) => {
     let content = request.body
     //content['id'] = Math.floor(Math.random() * 1000).toString()
 
 
     if (!content['phonenumber']) {
-        return response.status(400).send(`Phone not found`)
+        return response.status(400).send('Phone not found')
     } if (!content['name']) {
-        return response.status(400).send(`Name not found`)
+        return response.status(400).send('Name not found')
     }
     /* if (notes.find(i => i.name === content['name'])) {
         return response.status(400).send(`Name is already in phonebook`)
@@ -96,7 +96,7 @@ app.post("/api/persons", (request, response, next) => {
     }).catch(error => next(error))
 })
 
-app.put("/api/persons/:id", (request, response, next) => {
+app.put('/api/persons/:id', (request, response, next) => {
     let content = request.body
 
     PhoneNumbers.findById(request.params.id)
@@ -115,7 +115,7 @@ app.put("/api/persons/:id", (request, response, next) => {
         .catch(error => next(error))
 })
 
-app.delete("/api/persons/:id", (request, response, next) => {
+app.delete('/api/persons/:id', (request, response, next) => {
     const id = request.params.id
     //notes = notes.filter(i => i.id !== id)
 
