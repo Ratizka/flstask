@@ -1,21 +1,11 @@
-require('dotenv').config()
+const config = require('./config/config')
 const express = require('express')
 const mongoose = require('mongoose')
+const Blog = require('./models/blog')
 
 const app = express()
-const mongoUrl = process.env.MONGODB_URI
-const PORT = process.env.PORT || 3003
 
-const blogSchema = mongoose.Schema({
-    title: String,
-    author: String,
-    url: String,
-    likes: Number,
-})
-
-const Blog = mongoose.model('Blog', blogSchema)
-
-mongoose.connect(mongoUrl, { family: 4 })
+mongoose.connect(config.mongoUrl, { family: 4 })
 
 app.use(express.json())
 
@@ -33,6 +23,6 @@ app.post('/api/blogs', (request, response) => {
     })
 })
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`)
+app.listen(config.PORT, () => {
+    console.log(`Server running on port ${config.PORT}`)
 })
