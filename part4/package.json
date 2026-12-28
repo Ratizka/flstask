@@ -1,0 +1,26 @@
+{
+  "name": "part4",
+  "version": "1.0.0",
+  "description": "blogapp",
+  "license": "MIT",
+  "author": "Joonas Salomaa",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.1.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.7"
+  }
+}
