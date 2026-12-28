@@ -1,13 +1,6 @@
 const config = require('./config/config')
-const express = require('express')
-const mongoose = require('mongoose')
 const Blog = require('./models/blog')
-
-const app = express()
-
-mongoose.connect(config.mongoUrl, { family: 4 })
-
-app.use(express.json())
+const app = require('./app')
 
 app.get('/api/blogs', (request, response) => {
     Blog.find({}).then((blogs) => {
