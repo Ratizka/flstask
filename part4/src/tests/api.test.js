@@ -3,6 +3,7 @@ const mongoose = require('mongoose')
 const supertest = require('supertest')
 const app = require('../app')
 const Blog = require('../models/blog')
+const User = require('../models/user')
 const assert = require('node:assert')
 
 const api = supertest(app)
@@ -53,10 +54,16 @@ const blogs = [
     }
 ]
 
+const user = {
+    'username': 'teasofkpasf',
+    'password': 'the'
+}
+
 beforeEach(async () => {
     await Blog.deleteMany({})
     await Blog.insertMany(blogs)
-
+    await User.deleteMany({})
+    await api.post('/api/users').send(user)
 })
 
 test('notes are returned as json', async () => {
@@ -172,6 +179,53 @@ test('update blog with wrong id', async () => {
     assert.strictEqual(response.statusCode, 404)
 })
 
+test('update blog with wrong id', async () => {
+    const response = await api.delete('/api/blogs/1').send()
+
+    assert.strictEqual(response.statusCode, 404)
+})
+
+test('insert user', async () => {
+    const response = await api.post('/api/users').send({
+        'username': 'testpassword',
+        'password': 'password'
+    })
+
+    assert.strictEqual(response.statusCode, 201)
+})
+
+test('get users', async () => {
+    const response = await api.post('/api/users').send({
+        'username': 'testpassword',
+        'password': 'password'
+    })
+    const getUsers = await api.get('/api/users')
+    assert.strictEqual(getUsers.body.length, 2)
+})
+
+test('insert same user', async () => {
+    const response = await api.post('/api/users').send(user)
+
+    assert.strictEqual(response.statusCode, 400)
+})
+
+test('insert user too short username', async () => {
+    const response = await api.post('/api/users').send({
+        'username': 'te',
+        'password': 'password'
+    })
+
+    assert.strictEqual(response.statusCode, 400)
+})
+
+test('insert user too short username', async () => {
+    const response = await api.post('/api/users').send({
+        'username': 'teosdkp',
+        'password': 'pa'
+    })
+
+    assert.strictEqual(response.statusCode, 400)
+})
 
 after(async () => {
     await mongoose.connection.close()
